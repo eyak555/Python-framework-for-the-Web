@@ -19,6 +19,22 @@ from django.contrib.auth.views import LoginView, LogoutView
 from django.urls import path, include
 from django.views.generic import TemplateView
 from EntrepriseApp.views import profile, profile_delete, profile_edit, register
+from rest_framework.authtoken.views import obtain_auth_token
+
+
+from rest_framework.routers import DefaultRouter
+from ExpeditionApp.api_views import ExpeditionViewSet
+from VehiculeApp.api_views import VehiculeViewSet
+from EntrepriseApp.api_views import EntrepriseViewSet
+from OffreApp.api_views import OffreViewSet
+router=DefaultRouter()
+router.register('expeditions', ExpeditionViewSet)
+router.register('vehicules', VehiculeViewSet)
+router.register('entreprises', EntrepriseViewSet)
+router.register('offres', OffreViewSet)
+
+
+
 
 urlpatterns = [
     path('', TemplateView.as_view(template_name='home.html'), name='project-home'),
@@ -33,5 +49,7 @@ urlpatterns = [
     path('profile/', profile, name='profile'),
     path('profile/edit/', profile_edit, name='profile-edit'),
     path('profile/delete/', profile_delete, name='profile-delete'),
+    path('api/', include(router.urls)),
+    path('api-auth/', include('rest_framework.urls')),
 ]
 
